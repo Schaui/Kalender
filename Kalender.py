@@ -31,6 +31,13 @@ st.markdown("""
     .today-num { background: #ff4b4b; color: white; border-radius: 50%; min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
     .today-mini { border: 2px solid #ff4b4b; border-radius: 50%; padding: 0 3px; font-weight: bold; }
     .month-label { text-align: center; font-size: 1.4rem; font-weight: bold; }
+    /* Monatsauswahl in der Seitenleiste im Stil des Jahresfelds */
+    .st-key-monat_box { background: rgba(128,128,128,0.12); border: 1px solid rgba(128,128,128,0.2); border-radius: 0.5rem; padding: 0 0.15rem 0 0.75rem; min-height: 2.5rem; justify-content: center; }
+    .st-key-monat_box [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; }
+    .st-key-monat_box [data-testid="stColumn"] { min-width: 0 !important; }
+    .st-key-monat_box p { font-size: 14px; margin: 0; }
+    .st-key-monat_box [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
+    .st-key-monat_box button { border: none; background: transparent; min-height: 2rem; padding: 0 0.3rem; }
     </style>
     """, unsafe_allow_html=True)
 
@@ -276,6 +283,14 @@ if st.sidebar.button("🔄 Neu laden"):
 view_mode = st.sidebar.radio("Ansicht:", ["Monat", "Jahr", "Liste"])
 selected_year = st.sidebar.number_input("Jahr:", min_value=JAHR_MIN, max_value=JAHR_MAX, key="jahr")
 selected_month = st.session_state["monat"]
+if view_mode == "Monat":
+    # Monatsauswahl wie beim Jahr (− / +), wechselt am Jahresende automatisch das Jahr
+    st.sidebar.markdown("<div style='font-size:14px; margin-bottom:-0.25rem;'>Monat:</div>", unsafe_allow_html=True)
+    with st.sidebar.container(key="monat_box"):
+        s1, s2, s3 = st.columns([4, 1, 1], vertical_alignment="center", gap="small")
+        s1.markdown(MONATS_NAMEN[selected_month-1])
+        s2.button(":material/remove:", on_click=shift_month, args=(-1,), key="s_prev")
+        s3.button(":material/add:", on_click=shift_month, args=(1,), key="s_next")
 
 st.sidebar.subheader("Anzeige")
 show_hols = st.sidebar.checkbox("Feiertage 🔴", value=True)
