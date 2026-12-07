@@ -1,5 +1,10 @@
-streamlit
-holidays
-pandas
-st-gsheets-connection
-requests
+# Feste Versionen, damit Updates die App nicht unerwartet brechen.
+# Benötigt Python 3.11 oder neuer (in den Streamlit-App-Einstellungen).
+streamlit==1.68.0
+holidays==0.110
+pandas==3.0.5
+st-gsheets-connection==0.1.0
+requests==2.34.2
+gspread==5.12.4
+gspread-pandas==3.3.0
+gspread-dataframe==4.0.0
