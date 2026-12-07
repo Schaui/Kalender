@@ -31,13 +31,6 @@ st.markdown("""
     .today-num { background: #ff4b4b; color: white; border-radius: 50%; min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
     .today-mini { border: 2px solid #ff4b4b; border-radius: 50%; padding: 0 3px; font-weight: bold; }
     .month-label { text-align: center; font-size: 1.4rem; font-weight: bold; }
-    /* Monatsauswahl in der Seitenleiste im Stil des Jahresfelds */
-    .st-key-monat_box { background: rgba(128,128,128,0.12); border: 1px solid rgba(128,128,128,0.2); border-radius: 0.5rem; padding: 0 0.15rem 0 0.75rem; min-height: 2.5rem; justify-content: center; }
-    .st-key-monat_box [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; }
-    .st-key-monat_box [data-testid="stColumn"] { min-width: 0 !important; }
-    .st-key-monat_box p { font-size: 14px; margin: 0; }
-    .st-key-monat_box [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
-    .st-key-monat_box button { border: none; background: transparent; min-height: 2rem; padding: 0 0.3rem; }
     </style>
     """, unsafe_allow_html=True)
 
@@ -285,7 +278,28 @@ selected_year = st.sidebar.number_input("Jahr:", min_value=JAHR_MIN, max_value=J
 selected_month = st.session_state["monat"]
 if view_mode == "Monat":
     # Monatsauswahl wie beim Jahr (− / +), wechselt am Jahresende automatisch das Jahr
-    st.sidebar.markdown("<div style='font-size:14px; margin-bottom:-0.25rem;'>Monat:</div>", unsafe_allow_html=True)
+    # Monatsauswahl im Stil des Jahresfelds. Die Farben werden aus der Schriftfarbe
+    # abgeleitet und passen so automatisch zum Hell- und Dunkelmodus.
+    st.sidebar.markdown("""<style>
+    .st-key-monat_box { background: rgba(128,128,128,0.08); background: color-mix(in srgb, currentColor 4.7%, transparent);
+        border: 1px solid rgba(128,128,128,0.3); border-color: color-mix(in srgb, currentColor 19%, transparent);
+        border-radius: 8px; height: 40px; overflow: hidden; padding: 0 0 0 12px; justify-content: center; }
+    .st-key-monat_box [data-testid="stHorizontalBlock"] { gap: 0 !important; flex-wrap: nowrap !important; }
+    .st-key-monat_box [data-testid="stColumn"] { min-width: 0 !important; }
+    .st-key-monat_box [data-testid="stColumn"]:first-child { flex: 1 1 auto !important; width: auto !important; }
+    .st-key-monat_box [data-testid="stColumn"]:not(:first-child) { flex: 0 0 32px !important; width: 32px !important; }
+    .st-key-monat_box [data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
+    .st-key-monat_box p { font-size: 14px; margin: 0; }
+    .st-key-monat_box button { width: 32px; height: 38px; min-height: 38px; padding: 0; border: none; border-radius: 0; background: transparent; box-shadow: none; color: inherit; }
+    .st-key-monat_box button:hover { background: #ca404e; color: white; }
+    .st-key-monat_box button:focus:not(:hover), .st-key-monat_box button:active:not(:hover) { background: transparent; color: inherit; box-shadow: none; }
+    /* gleiche 8x8-Symbole wie beim Jahresfeld */
+    .st-key-monat_box button { display: flex; align-items: center; justify-content: center; }
+    .st-key-monat_box button > div { display: none !important; }
+    .st-key-monat_box button::after { content: ""; width: 8px; height: 8px; background-color: currentColor; -webkit-mask: var(--ico) center / 8px 8px no-repeat; mask: var(--ico) center / 8px 8px no-repeat; }
+    .st-key-s_prev button { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 3v2h8V3H0z'/%3E%3C/svg%3E"); }
+    .st-key-s_next button { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M3 0v3H0v2h3v3h2V5h3V3H5V0H3z'/%3E%3C/svg%3E"); }
+    </style><div style="font-size:14px; line-height:24px; height:24px; margin-bottom:4px;">Monat:</div>""", unsafe_allow_html=True)
     with st.sidebar.container(key="monat_box"):
         s1, s2, s3 = st.columns([4, 1, 1], vertical_alignment="center", gap="small")
         s1.markdown(MONATS_NAMEN[selected_month-1])
