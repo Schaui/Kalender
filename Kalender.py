@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 from html import escape
 import calendar
 import requests
+from pathlib import Path
 
 # --- 1. KONFIGURATION & STYLING ---
 st.set_page_config(page_title="Team Kalender", layout="wide")
@@ -27,13 +28,13 @@ st.markdown("""
     """, unsafe_allow_html=True)
 
 # --- 2. LOGO ---
-# Direkter Raw-Link ist stabiler als der Umweg über github.com/blob/...
-LOGO_URL = "https://raw.githubusercontent.com/Schaui/Kalender/main/Gemini_Generated_Image_cn6fltcn6fltcn6f.png"
+# Verkleinertes Logo (ca. 90 KB statt 2,5 MB) direkt aus dem Repository
+LOGO_PATH = Path(__file__).parent / "logo.webp"
 
 col_l1, col_l2, col_l3 = st.columns([1, 1, 1])
 with col_l2:
     try:
-        st.image(LOGO_URL, width="stretch")
+        st.image(str(LOGO_PATH), width="stretch")
     except Exception:
         # Falls das Bild nicht geladen werden kann, wird kein Fehler angezeigt
         st.write("🏗️ **Team Kalender**")
@@ -48,7 +49,7 @@ LAND_CODE = "SH"
 # Wie lange (Sekunden) die Tabellen zwischengespeichert werden. Eigene Änderungen
 # sind sofort sichtbar; Änderungen anderer spätestens nach dieser Zeit
 # (oder sofort über "🔄 Neu laden").
-SHEET_TTL = 300
+SHEET_TTL = 60
 
 calendar.setfirstweekday(calendar.MONDAY)
 
